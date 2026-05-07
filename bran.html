@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bran — Careers</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --ink: #1a1a1a;
+    --muted: #6b6b6b;
+    --line: #e5e3dc;
+    --card: #ffffff;
+    --accent: #1a1a1a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Nav */
+  .nav-wrap { display: flex; justify-content: center; padding: 20px 24px; }
+  .nav {
+    display: flex; align-items: center; gap: 28px;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 10px 22px; box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+  }
+  .nav .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; }
+  .nav .logo-mark {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f5d568, #c8923c);
+    box-shadow: inset -2px -2px 4px rgba(0,0,0,0.15);
+  }
+  .nav .links { display: flex; gap: 22px; font-size: 15px; color: #333; }
+  .nav .links a:hover { color: #000; }
+  .nav .download {
+    display: flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; font-weight: 500;
+  }
+  .nav .download:hover { background: #f3f1ea; }
+
+  /* Hero collage */
+  .hero {
+    position: relative; max-width: 1200px; margin: 0 auto; padding: 0 60px;
+  }
+  .collage {
+    position: relative; height: 320px; margin-left: auto; width: 620px;
+  }
+  .collage .pic {
+    position: absolute; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12), 0 1px 3px rgba(0,0,0,0.06);
+    background: #ddd;
+  }
+  .pic-1 { left: 0; top: 30px; width: 220px; height: 150px; transform: rotate(-7deg);
+    background: linear-gradient(135deg, #c2b9a8 0%, #8a8276 100%);
+  }
+  .pic-2 { left: 180px; top: 110px; width: 280px; height: 170px; transform: rotate(2deg);
+    background: linear-gradient(135deg, #2a3142 0%, #4a5572 100%);
+  }
+  .pic-3 { left: 240px; top: 0; width: 280px; height: 100px; transform: rotate(-3deg);
+    background: linear-gradient(135deg, #1e1e1e 0%, #3a3a3a 100%);
+  }
+  .pic-4 { right: 0; top: 80px; width: 220px; height: 160px; transform: rotate(6deg);
+    background: linear-gradient(135deg, #b8c5b0 0%, #7a8a72 100%);
+  }
+  .pic-emoji {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    font-size: 48px; opacity: 0.8;
+  }
+
+  /* Main content */
+  .container {
+    max-width: 1100px; margin: 0 auto; padding: 40px 60px 100px;
+    display: grid; grid-template-columns: 1fr 420px; gap: 80px;
+  }
+  h1 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: 60px; line-height: 1.05; margin: 0 0 24px;
+    letter-spacing: -1px;
+  }
+  h1 .think {
+    font-family: "Caveat", "Bradley Hand", "Marker Felt", cursive;
+    font-style: italic; font-weight: 700;
+  }
+  .lede { color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 520px; margin: 0 0 40px; }
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 0 0 48px; max-width: 520px; }
+
+  h2 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    font-weight: 500; font-size: 26px; margin: 36px 0 14px;
+  }
+  .left p { color: #2c2c2c; font-size: 15.5px; line-height: 1.6; max-width: 520px; margin: 0 0 8px; }
+
+  /* Jobs panel */
+  .jobs {
+    background: #fff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 22px; height: fit-content; position: sticky; top: 30px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  .jobs-section { margin-bottom: 20px; }
+  .jobs-section:last-child { margin-bottom: 0; }
+  .jobs-section h3 {
+    margin: 0 0 8px; font-size: 12px; font-weight: 500;
+    color: var(--muted); text-transform: none; letter-spacing: 0;
+  }
+  .job {
+    display: flex; align-items: center; gap: 12px;
+    padding: 8px 10px; border-radius: 10px; cursor: pointer;
+    transition: background 0.15s;
+  }
+  .job:hover { background: #f5f3ec; }
+  .job-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: #f3f1ea; display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .job-info .title { font-size: 14.5px; font-weight: 500; line-height: 1.3; }
+  .job-info .loc { font-size: 13px; color: var(--muted); margin-top: 1px; }
+
+  .talent {
+    text-align: center; margin: 30px auto 0; max-width: 420px;
+    color: var(--muted); font-size: 14px; line-height: 1.5;
+  }
+  .talent a { color: var(--ink); text-decoration: underline; }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(20,20,20,0.5);
+    display: none; align-items: center; justify-content: center; z-index: 100;
+    padding: 30px; backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 16px; max-width: 720px; width: 100%;
+    max-height: 90vh; overflow-y: auto; padding: 40px 48px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+  }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+    border-radius: 50%; border: none; background: #f3f1ea; cursor: pointer;
+    font-size: 18px; color: #555; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-close:hover { background: #e5e3dc; }
+  .modal h2 {
+    font-family: "Iowan Old Style", Georgia, serif;
+    font-size: 32px; margin: 0 0 8px;
+  }
+  .modal .meta {
+    display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin-bottom: 24px;
+  }
+  .modal .meta span { display: flex; align-items: center; gap: 5px; }
+  .modal h4 { margin: 22px 0 8px; font-size: 16px; }
+  .modal p, .modal li { font-size: 14.5px; line-height: 1.6; color: #2c2c2c; }
+  .modal ul { padding-left: 20px; margin: 0 0 14px; }
+  .modal .apply {
+    display: inline-block; margin-top: 20px;
+    background: var(--ink); color: #fff; padding: 12px 28px;
+    border-radius: 999px; font-size: 14px; font-weight: 500;
+    border: none; cursor: pointer;
+  }
+  .modal .apply:hover { background: #000; }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line); padding: 30px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  footer .logo { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+
+  @media (max-width: 900px) {
+    .container { grid-template-columns: 1fr; padding: 30px 24px 60px; gap: 40px; }
+    h1 { font-size: 40px; }
+    .hero { padding: 0 24px; }
+    .collage { width: 100%; height: 240px; }
+    .nav .links { display: none; }
+    .jobs { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<div class="nav-wrap">
+  <nav class="nav">
+    <div class="logo"><span class="logo-mark"></span>bran</div>
+    <div class="links">
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Blog</a>
+      <a href="#" style="font-weight:500">Careers</a>
+    </div>
+    <a class="download" href="#"> Download</a>
+  </nav>
+</div>
+
+<section class="hero">
+  <div class="collage">
+    <div class="pic pic-1"><div class="pic-emoji">🏛️</div></div>
+    <div class="pic pic-3"><div class="pic-emoji">💻</div></div>
+    <div class="pic pic-2"><div class="pic-emoji">🍻</div></div>
+    <div class="pic pic-4"><div class="pic-emoji">🌿</div></div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="left">
+    <h1>Build tools that help humans <span class="think">think</span> better</h1>
+    <p class="lede">We are a small, tight-knit team with massive ambitions. If your heart jumps a little when you read what's below, reach out.</p>
+    <hr class="divider">
+
+    <h2>Make our dent in the universe</h2>
+    <p>We've always admired computing pioneers from the 60s, 70s, and 80s — the folks who dreamed big and built the foundations of the digital world. With LLMs and intelligent systems changing the game, we believe this is our moment. The most exciting time for tool building since Engelbart gave his demo in 1968. We are pinching ourselves that we get to work on this product, with this team, at this time. This is our shot.</p>
+
+    <h2>We're humans, building for humans</h2>
+    <p>Building a great product is rare. It takes a lot of care, love, and effort on the part of the people building it. We are a group of humans that have fun together, that care about each other, and that make each other better. We have all worked at companies that didn't feel human, so appreciate how special this opportunity is.</p>
+
+    <h2>Designed in London, built for the world</h2>
+    <p>We admire Silicon Valley, but we believe in London. Punching above its weight in design, talent, and taste. Bran is building a tool that not only makes you work better, but think better, and we can't wait to share some of the things we have in the works to bring new capabilities to people. We're on a journey to making Bran the place your team gets work done, with so much more to build. And we'd love your help.</p>
+  </div>
+
+  <aside class="jobs" id="jobs"></aside>
+</main>
+
+<div class="talent">
+  Interested but don't see a match?<br>
+  We're always interested in hearing from passionate folks. <a href="#">Join our talent pool</a>
+</div>
+
+<footer>
+  <div class="logo"><span class="logo-mark" style="width:18px;height:18px;display:inline-block;border-radius:50%;background:radial-gradient(circle at 30% 30%, #f5d568, #c8923c)"></span>bran</div>
+  <div style="color:var(--muted); font-size:13px">© 2026 Bran. All rights reserved.</div>
+</footer>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const jobsData = [
+  {
+    section: "Customer Experience",
+    items: [
+      { icon: "🛟", title: "Customer Experience Engineer (San Francisco)", loc: "San Francisco Office", team: "Customer Experience" }
+    ]
+  },
+  {
+    section: "Design",
+    items: [
+      { icon: "🎨", title: "Design Engineer", loc: "London", team: "Design" }
+    ]
+  },
+  {
+    section: "Engineering",
+    items: [
+      { icon: "🪟", title: "(Windows) Product Engineer", loc: "London", team: "Engineering" },
+      { icon: "⚙️", title: "Product Engineer (Backend)", loc: "London", team: "Engineering" },
+      { icon: "🧩", title: "Product Engineer (Full Stack)", loc: "London", team: "Engineering" },
+      { icon: "🧁", title: "AI Engineer", loc: "London", team: "Engineering" }
+    ]
+  },
+  {
+    section: "Marketing",
+    items: [
+      { icon: "🕸️", title: "Web & Brand Designer", loc: "London", team: "Marketing" },
+      { icon: "🕯️", title: "Content Lead", loc: "London", team: "Marketing" }
+    ]
+  },
+  {
+    section: "Operations",
+    items: [
+      { icon: "⚖️", title: "Founding Legal Counsel", loc: "London", team: "Operations" },
+      { icon: "💚", title: "Revenue Operations Lead — US", loc: "San Francisco Office", team: "Operations" },
+      { icon: "💁", title: "People Operations Lead", loc: "London", team: "Operations" }
+    ]
+  },
+  {
+    section: "Sales",
+    items: [
+      { icon: "💰", title: "Account Executive, High Velocity", loc: "San Francisco Office", team: "Sales" },
+      { icon: "💰", title: "Sales Development Representative", loc: "London", team: "Sales" },
+      { icon: "💰", title: "Account Executive, Enterprise", loc: "San Francisco Office", team: "Sales" },
+      { icon: "💰", title: "Account Executive, Mid Market", loc: "San Francisco Office", team: "Sales" },
+      { icon: "💰", title: "Sales Development Representative", loc: "San Francisco Office", team: "Sales" }
+    ]
+  }
+];
+
+const jobsEl = document.getElementById("jobs");
+jobsData.forEach(sec => {
+  const wrap = document.createElement("div");
+  wrap.className = "jobs-section";
+  wrap.innerHTML = `<h3>${sec.section}</h3>`;
+  sec.items.forEach(j => {
+    const row = document.createElement("div");
+    row.className = "job";
+    row.innerHTML = `
+      <div class="job-icon">${j.icon}</div>
+      <div class="job-info">
+        <div class="title">${j.title}</div>
+        <div class="loc">${j.loc}</div>
+      </div>`;
+    row.addEventListener("click", () => openModal(j));
+    wrap.appendChild(row);
+  });
+  jobsEl.appendChild(wrap);
+});
+
+function jdFor(job) {
+  return `
+    <h2>${job.title}</h2>
+    <div class="meta">
+      <span>📍 ${job.loc}</span>
+      <span>🏷️ ${job.team}</span>
+      <span>🕒 Full-time</span>
+    </div>
+
+    <h4>About Bran</h4>
+    <p>Bran is a small, tight-knit team building tools that help humans think better. We believe this is the most exciting time for tool building since the 1960s, and we're racing to make it count.</p>
+
+    <h4>The Role</h4>
+    <p>As a <strong>${job.title}</strong> on the ${job.team} team, you'll work shoulder-to-shoulder with founders, designers, and engineers to ship product that real users will rely on every day. You'll move fast, own meaningful surface area, and have the autonomy to make decisions that materially shape the company.</p>
+
+    <h4>What you'll do</h4>
+    <ul>
+      <li>Take end-to-end ownership of features from concept to shipping</li>
+      <li>Partner with the founding team on roadmap and prioritization</li>
+      <li>Talk directly with our customers and turn their feedback into product</li>
+      <li>Raise the bar on craft, taste, and execution</li>
+    </ul>
+
+    <h4>You might be a fit if</h4>
+    <ul>
+      <li>You've shipped meaningful work in a high-trust, high-autonomy environment</li>
+      <li>You care deeply about the details — pixel, sentence, and millisecond</li>
+      <li>You enjoy working in person with a small team that pushes each other</li>
+      <li>You get a thrill out of seeing real users get real value from your work</li>
+    </ul>
+
+    <h4>What we offer</h4>
+    <ul>
+      <li>Competitive salary and meaningful equity</li>
+      <li>Top-of-market health, dental, and vision coverage</li>
+      <li>A beautifully designed office in ${job.loc.includes("London") ? "central London" : "San Francisco"}</li>
+      <li>The chance to build something lasting, with people who care</li>
+    </ul>
+
+    <button class="apply">Apply for this role</button>
+  `;
+}
+
+function openModal(job) {
+  document.getElementById("modal-content").innerHTML = jdFor(job);
+  document.getElementById("modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+document.getElementById("modal").addEventListener("click", (e) => {
+  if (e.target.id === "modal") closeModal();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
+</script>
+</body>
+</html>
